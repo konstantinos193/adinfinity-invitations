@@ -1,23 +1,36 @@
 import { NextResponse } from 'next/server'
 import type { NextRequest } from 'next/server'
 
+const CANONICAL_HOST = 'invitations.adinfinity.gr'
+
+/**
+ * Host + protocol canonicalisation: anything that isn't
+ * https://invitations.adinfinity.gr gets a 308 to it, so Google never sees
+ * a www. or http:// duplicate of a page.
+ *
+ * Only enforced on the production deployment. Vercel sets VERCEL_ENV to
+ * "production" there and to "preview" / "development" elsewhere; without the
+ * guard every `next dev`, `next start` and preview URL redirected straight to
+ * the live site, which made local review of these pages impossible.
+ */
 export function proxy(request: NextRequest) {
+  if (process.env.VERCEL_ENV !== 'production') {
+    return NextResponse.next()
+  }
+
   const url = request.nextUrl.clone()
   const hostname = request.headers.get('host') || ''
-  const protocol = request.headers.get('x-forwarded-proto') || (request.nextUrl.protocol === 'https:' ? 'https' : 'http')
+  const protocol =
+    request.headers.get('x-forwarded-proto') ||
+    (request.nextUrl.protocol === 'https:' ? 'https' : 'http')
 
-  // Target canonical domain: https://invitations.adinfinity.gr
-  const canonicalHost = 'invitations.adinfinity.gr'
-  const isWww = hostname.startsWith('www.')
-  const hostWithoutWww = isWww ? hostname.slice(4) : hostname
-  const isCanonical = hostWithoutWww === canonicalHost && protocol === 'https'
+  const hostWithoutWww = hostname.startsWith('www.') ? hostname.slice(4) : hostname
+  const isCanonical = hostWithoutWww === CANONICAL_HOST && protocol === 'https'
 
-  // Handle protocol/www normalization - fix GSC indexing issues
-  // Uses 308 (not 301) to preserve request method for POST/PUT requests
   if (!isCanonical) {
-    const canonicalUrl = new URL(`https://${canonicalHost}${url.pathname}${url.search}`)
-    console.log(`[SEO] Normalizing: ${protocol}://${hostname}${url.pathname} -> ${canonicalUrl.toString()}`)
-    return NextResponse.redirect(canonicalUrl, 308) // Permanent redirect, preserves method
+    const canonicalUrl = new URL(`https://${CANONICAL_HOST}${url.pathname}${url.search}`)
+    // 308, not 301: preserves the method for the RSVP/unlock POSTs.
+    return NextResponse.redirect(canonicalUrl, 308)
   }
 
   return NextResponse.next()

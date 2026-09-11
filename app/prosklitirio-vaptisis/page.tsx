@@ -14,7 +14,7 @@ import {
 } from '@/components/landing/Sections';
 import {
   PAGES,
-  breadcrumbNode,
+  breadcrumbNodeFor,
   faqNode,
   graph,
   howToNode,
@@ -73,14 +73,11 @@ const FAQ = [
 
 export default function ProsklitirioVaptisisPage() {
   return (
-    <PageShell>
+    <PageShell pageKey="vaptisi">
       <JsonLd
         data={graph(
           webPageNode('vaptisi'),
-          breadcrumbNode([
-            { name: 'Αρχική', path: '/' },
-            { name: 'Ψηφιακό Προσκλητήριο Βάπτισης', path: PAGES.vaptisi.path },
-          ]),
+          breadcrumbNodeFor('vaptisi'),
           serviceNodeFor({
             id: 'service-vaptisi',
             name: 'Ψηφιακά Προσκλητήρια Βάπτισης',
@@ -231,7 +228,7 @@ export default function ProsklitirioVaptisisPage() {
       <Cta
         href="/request"
         label="Ζητήστε το προσκλητήριο βάπτισης →"
-        secondary={{ href: '/ioanna-alexandros', label: 'Δείτε demo' }}
+        secondary={{ href: PAGES.ioanna.path, label: 'Δείτε ένα πραγματικό demo' }}
       />
 
       <Faq items={FAQ} />

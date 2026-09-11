@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import JsonLd from '@/components/JsonLd';
 import RelatedLinks from '@/components/RelatedLinks';
 import {
@@ -13,7 +14,7 @@ import {
 } from '@/components/landing/Sections';
 import {
   PAGES,
-  breadcrumbNode,
+  breadcrumbNodeFor,
   faqNode,
   graph,
   howToNode,
@@ -80,14 +81,11 @@ const FAQ = [
 
 export default function ProsklitirioGamouRsvpPage() {
   return (
-    <PageShell>
+    <PageShell pageKey="rsvp">
       <JsonLd
         data={graph(
           webPageNode('rsvp'),
-          breadcrumbNode([
-            { name: 'Αρχική', path: '/' },
-            { name: 'RSVP Online σε Προσκλητήριο Γάμου', path: PAGES.rsvp.path },
-          ]),
+          breadcrumbNodeFor('rsvp'),
           serviceNode,
           howToNode(
             PAGES.rsvp.path,
@@ -99,19 +97,31 @@ export default function ProsklitirioGamouRsvpPage() {
       />
 
       <Hero
-        title="RSVP Online σε Προσκλητήριο Γάμου"
+        title="RSVP στο Ψηφιακό Προσκλητήριο Γάμου"
         lead={
           <>
             <p>
               Το RSVP είναι το κομμάτι της πρόσκλησης που ζητά από τον καλεσμένο
               να δηλώσει αν θα έρθει. Σε χάρτινο προσκλητήριο αυτό σημαίνει
-              τηλέφωνα και μηνύματα που τα κρατάτε σε ένα σημειωματάριο. Online
-              σημαίνει ότι η απάντηση μπαίνει μόνη της σε μια λίστα.
+              τηλέφωνα και μηνύματα που τα κρατάτε σε ένα σημειωματάριο. Σε{' '}
+              <Link
+                href={PAGES.miniWebsite.path}
+                className="text-[#01FFFF] underline underline-offset-4"
+              >
+                ψηφιακό προσκλητήριο
+              </Link>{' '}
+              σημαίνει ότι η απάντηση μπαίνει μόνη της σε μια λίστα — το{' '}
+              <Link
+                href={PAGES.dashboard.path}
+                className="text-[#01FFFF] underline underline-offset-4"
+              >
+                dashboard καλεσμένων
+              </Link>
+              .
             </p>
             <p>
-              Αυτή η σελίδα εξηγεί τι σημαίνει RSVP, πώς διατυπώνεται στα
-              ελληνικά, ποια πεδία έχει η φόρμα και πώς φτάνουν σε εσάς οι
-              απαντήσεις.
+              Αυτή η σελίδα εξηγεί τι σημαίνει RSVP, πώς γράφεται στα ελληνικά,
+              ποια πεδία έχει η φόρμα και πώς φτάνουν σε εσάς οι απαντήσεις.
             </p>
           </>
         }
@@ -124,16 +134,49 @@ export default function ProsklitirioGamouRsvpPage() {
           γαλλική φράση <em>«répondez s’il vous plaît»</em> — «παρακαλώ
           απαντήστε». Χρησιμοποιείται διεθνώς στις προσκλήσεις εδώ και πάνω από
           έναν αιώνα και έχει περάσει αυτούσιο και στα ελληνικά προσκλητήρια.
+          Δεν είναι ρήμα ούτε ουσιαστικό: είναι μια οδηγία προς τον καλεσμένο,
+          «απάντησέ μας».
         </p>
+      </Prose>
+
+      <H2 id="rsvp-sta-ellinika">RSVP στα ελληνικά: πώς το γράφετε στο προσκλητήριο</H2>
+      <Prose>
         <p>
-          Στα ελληνικά αποδίδεται συνήθως ως{' '}
+          Στα ελληνικά το RSVP αποδίδεται συνήθως ως{' '}
           <strong className="text-[#01FFFF]">
             «παρακαλούμε επιβεβαιώστε τη συμμετοχή σας»
           </strong>{' '}
-          ή απλώς «επιβεβαίωση συμμετοχής». Και οι δύο διατυπώσεις είναι σωστές·
-          η διαφορά είναι υφολογική. Σε ένα ψηφιακό προσκλητήριο η διατύπωση
-          έχει μικρότερη σημασία, γιατί δίπλα της υπάρχει ένα κουμπί που κάνει
-          προφανές τι ζητείται.
+          ή απλώς «επιβεβαίωση συμμετοχής». Και οι δύο διατυπώσεις είναι
+          σωστές· η διαφορά είναι υφολογική. Μερικές διατυπώσεις που
+          χρησιμοποιούνται σε ελληνικά προσκλητήρια:
+        </p>
+      </Prose>
+      <FeatureList
+        items={[
+          {
+            term: 'Επίσημο',
+            desc: '«Παρακαλούμε επιβεβαιώστε τη συμμετοχή σας έως 20 Μαΐου.»',
+          },
+          {
+            term: 'Απλό',
+            desc: '«Επιβεβαίωση συμμετοχής έως 20 Μαΐου.»',
+          },
+          {
+            term: 'Φιλικό',
+            desc: '«Πείτε μας αν θα είστε μαζί μας μέχρι τις 20 Μαΐου.»',
+          },
+          {
+            term: 'Με τον διεθνή όρο',
+            desc: '«RSVP έως 20 Μαΐου» — αναγνωρίζεται πλέον ευρέως, ιδίως από νεότερους καλεσμένους.',
+          },
+        ]}
+      />
+      <Prose>
+        <p>
+          Στο χάρτινο προσκλητήριο η φράση συνοδεύεται από τηλέφωνο. Σε
+          ψηφιακό προσκλητήριο η διατύπωση έχει μικρότερη σημασία, γιατί δίπλα
+          της υπάρχει ένα κουμπί που κάνει προφανές τι ζητείται — ο καλεσμένος
+          δεν χρειάζεται να ξέρει τι σημαίνει RSVP για να απαντήσει.
         </p>
       </Prose>
 
@@ -189,6 +232,23 @@ export default function ProsklitirioGamouRsvpPage() {
           συγκεντρώνονται αυτόματα, οπότε δεν υπάρχει το στάδιο όπου κάποιος
           κάθεται να μεταφέρει σημειώσεις σε ένα υπολογιστικό φύλλο.
         </p>
+        <p>
+          Η ίδια φόρμα δουλεύει και σε{' '}
+          <Link
+            href={PAGES.vaptisi.path}
+            className="text-[#01FFFF] underline underline-offset-4"
+          >
+            προσκλητήριο βάπτισης
+          </Link>
+          , όπου ο αριθμός παιδιών μετράει ξεχωριστά, και σε{' '}
+          <Link
+            href={PAGES.gamosVaptisi.path}
+            className="text-[#01FFFF] underline underline-offset-4"
+          >
+            γάμο και βάπτιση μαζί
+          </Link>
+          , με μία λίστα καλεσμένων και για τις δύο τελετές.
+        </p>
       </Prose>
 
       <Callout title="Πότε να κλείσει το RSVP">
@@ -204,7 +264,7 @@ export default function ProsklitirioGamouRsvpPage() {
       <Cta
         href="/request"
         label="Δημιουργήστε προσκλητήριο με RSVP →"
-        secondary={{ href: '/ioanna-alexandros', label: 'Δοκιμάστε το demo' }}
+        secondary={{ href: PAGES.ioanna.path, label: 'Δοκιμάστε το demo' }}
       />
 
       <Faq items={FAQ} />

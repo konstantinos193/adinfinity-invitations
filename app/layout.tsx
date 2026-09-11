@@ -3,7 +3,6 @@ import { Inter, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import JsonLd from "@/components/JsonLd";
 import {
-  LANG,
   LOCALE,
   PAGES,
   SITE_NAME,
@@ -21,24 +20,21 @@ const playfair = Playfair_Display({
   style: ["normal", "italic"],
 });
 
-// NOTE: the homepage (app/page.tsx) is a client component and so cannot export
-// its own `metadata` — the values below ARE the homepage's metadata.
+// Site-wide defaults only. Every indexable route declares its own title,
+// description, canonical and OG block via `pageMetadata()` (lib/seo.ts); the
+// homepage now does too (app/page.tsx is a server component).
 //
-// Consequence to watch: `alternates.canonical` here is inherited by any route
-// that doesn't set its own, which silently canonicalises it to the homepage.
-// Every page under app/ must declare its own canonical (see lib/seo.ts).
+// Deliberately NO `alternates.canonical` here: Next inherits it into any
+// segment that doesn't override it, which used to silently canonicalise any
+// forgotten page to the homepage. A page with no canonical is a lesser evil
+// than a page that claims to be a duplicate of `/`.
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  alternates: {
-    canonical: '/',
-    languages: { [LANG]: '/', 'x-default': '/' },
-  },
   title: {
     default: `${PAGES.home.title} | adinfinity`,
     template: '%s | adinfinity',
   },
   description: PAGES.home.description,
-  keywords: [...PAGES.home.keywords],
   applicationName: SITE_NAME,
   category: 'Wedding',
   authors: [{ name: 'adinfinity', url: BRAND_URL }],
@@ -48,15 +44,10 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: LOCALE,
-    url: SITE_URL,
     siteName: SITE_NAME,
-    title: `${PAGES.home.title} | adinfinity`,
-    description: PAGES.home.description,
   },
   twitter: {
     card: 'summary_large_image',
-    title: `${PAGES.home.title} | adinfinity`,
-    description: PAGES.home.description,
   },
   robots: {
     index: true,

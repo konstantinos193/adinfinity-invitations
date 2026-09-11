@@ -1,13 +1,7 @@
 import InvitationHero from '@/components/InvitationHero';
 import WeddingFonts from '@/components/WeddingFonts';
 import JsonLd from '@/components/JsonLd';
-import {
-  PAGES,
-  breadcrumbNode,
-  graph,
-  pageMetadata,
-  webPageNode,
-} from '@/lib/seo';
+import { breadcrumbNodeFor, graph, pageMetadata, webPageNode } from '@/lib/seo';
 import OurStory from '@/components/OurStory';
 import EventsSection from '@/components/EventsSection';
 import ContactsSection from '@/components/ContactsSection';
@@ -23,8 +17,10 @@ import DemoNotice from '@/components/DemoNotice';
 export const metadata = pageMetadata('ioanna');
 
 /**
- * Fictional showcase invitation. Every value here is deliberately fake — the
- * phone numbers and IBAN are sequential placeholders, not customer data.
+ * Fictional showcase invitation. Every value here is deliberately fake AND
+ * deliberately looks fake: the phone numbers are all-zero and the IBAN fails
+ * its own checksum, so nothing on a public, indexable page can be mistaken
+ * for a real person's contact or bank details.
  *
  * KEEP THE DATES IN THE FUTURE. This page is indexable and is the main "see it
  * working" link from the landing pages; when the date passes, the RSVP form
@@ -44,7 +40,10 @@ const demoInvitation = {
   coverImages: [],
   primaryColor: '#b8960c',
   fontFamily: 'Cormorant Garamond',
-  fontColor: '#5c3320',
+  // Cream on the warm-brown gradient. The previous dark brown (#5c3320) made
+  // the couple's names close to invisible in the hero — on the page that is
+  // supposed to sell the product.
+  fontColor: '#fdfaf6',
   backgroundStyle: 'gradient',
   story: 'Η ιστορία μας ξεκίνησε το 2018, όταν συναντηθήκαμε σε μια καφετέρια στην Άρτα. Από τότε, μοιραστήκαμε πολλά όνειρα, ταξίδια και στιγμές που θα μας μείνουν αξέχαστες. Σήμερα, με χαρά σας προσκαλούμε να γιορτάσετε μαζί μας την αρχή του κοινού μας ταξιδιού.',
   videoUrl: null,
@@ -71,24 +70,24 @@ const demoInvitation = {
     {
       id: '1',
       role: 'BEST_MAN' as const,
-      name: 'Νίκος Παπαδόπουλος',
-      phone: '+30 691 234 5678',
+      name: 'Νίκος (demo)',
+      phone: '+30 690 000 0001',
       email: null,
     },
     {
       id: '2',
       role: 'MAID_OF_HONOR' as const,
-      name: 'Μαρία Γεωργίου',
-      phone: '+30 692 345 6789',
+      name: 'Μαρία (demo)',
+      phone: '+30 690 000 0002',
       email: null,
     },
   ],
   giftRegistries: [
     {
       id: '1',
-      ownerName: 'Ιωάννα Παπαδοπούλου',
-      bankName: 'Eurobank',
-      iban: 'GR16 0026 0280 0001 2345 6789 012',
+      ownerName: 'Ιωάννα & Αλέξανδρος (demo)',
+      bankName: 'Demo Bank',
+      iban: 'GR00 0000 0000 0000 0000 0000 000',
     },
   ],
   rsvpDeadline: '2027-05-15',
@@ -109,13 +108,7 @@ export default function DemoInvitationPage() {
    * A WebPage tied to the site graph describes what this page honestly is: a
    * showcase of the product, published by adinfinity.
    */
-  const jsonLd = graph(
-    webPageNode('ioanna'),
-    breadcrumbNode([
-      { name: 'Αρχική', path: '/' },
-      { name: 'Δείγμα: Ιωάννα & Αλέξανδρος', path: PAGES.ioanna.path },
-    ]),
-  );
+  const jsonLd = graph(webPageNode('ioanna'), breadcrumbNodeFor('ioanna'));
 
   return (
     <main>

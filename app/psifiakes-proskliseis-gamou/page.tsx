@@ -13,7 +13,7 @@ import {
 } from '@/components/landing/Sections';
 import {
   PAGES,
-  breadcrumbNode,
+  breadcrumbNodeFor,
   faqNode,
   graph,
   howToNode,
@@ -80,17 +80,11 @@ const FAQ = [
 
 export default function PsifiakesProskliseisGamouPage() {
   return (
-    <PageShell>
+    <PageShell pageKey="psifiakes">
       <JsonLd
         data={graph(
           webPageNode('psifiakes'),
-          breadcrumbNode([
-            { name: 'Αρχική', path: '/' },
-            {
-              name: 'Ψηφιακή Πρόσκληση Γάμου: Πώς Λειτουργεί',
-              path: PAGES.psifiakes.path,
-            },
-          ]),
+          breadcrumbNodeFor('psifiakes'),
           serviceNode,
           howToNode(
             PAGES.psifiakes.path,
@@ -219,7 +213,7 @@ export default function PsifiakesProskliseisGamouPage() {
       <Cta
         href="/request"
         label="Ζητήστε την πρόσκλησή σας →"
-        secondary={{ href: '/ioanna-alexandros', label: 'Δείτε demo' }}
+        secondary={{ href: PAGES.ioanna.path, label: 'Δείτε ένα πραγματικό demo' }}
       />
 
       <Faq items={FAQ} />

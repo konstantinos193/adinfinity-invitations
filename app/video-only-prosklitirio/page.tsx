@@ -1,5 +1,6 @@
 import JsonLd from '@/components/JsonLd';
 import RelatedLinks from '@/components/RelatedLinks';
+import ProductFacts from '@/components/landing/ProductFacts';
 import {
   Callout,
   Cta,
@@ -12,7 +13,7 @@ import {
 } from '@/components/landing/Sections';
 import {
   PAGES,
-  breadcrumbNode,
+  breadcrumbNodeFor,
   faqNode,
   graph,
   pageMetadata,
@@ -43,17 +44,11 @@ const FAQ = [
 
 export default function VideoOnlyProsklitirioPage() {
   return (
-    <PageShell>
+    <PageShell pageKey="videoOnly">
       <JsonLd
         data={graph(
           webPageNode('videoOnly'),
-          breadcrumbNode([
-            { name: 'Αρχική', path: '/' },
-            {
-              name: 'Video Only Προσκλητήριο',
-              path: PAGES.videoOnly.path,
-            },
-          ]),
+          breadcrumbNodeFor('videoOnly'),
           serviceNode,
           faqNode(PAGES.videoOnly.path, FAQ),
         )}
@@ -122,6 +117,12 @@ export default function VideoOnlyProsklitirioPage() {
           καλεσμένοι που το έχουν ήδη λάβει δεν χρειάζεται να ενημερωθούν ξανά.
         </p>
       </Callout>
+
+      <ProductFacts
+        product="Video Only"
+        customise="Τα ονόματα, την ημερομηνία και τη γραμματοσειρά τους, το βίντεο (YouTube ή Vimeo) και προαιρετικά προστασία με PIN. Είναι σκόπιμα minimal — αν θέλετε RSVP ή χάρτες, δείτε το Video Προσκλητήριο."
+        delivery="Είναι ένα link που ανοίγει σε full-screen βίντεο. Το στέλνετε σε Viber, WhatsApp, Messenger, SMS ή email· ο καλεσμένος δεν κατεβάζει αρχείο."
+      />
 
       <Cta
         href="/request"

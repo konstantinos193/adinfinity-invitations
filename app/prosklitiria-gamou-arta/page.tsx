@@ -12,7 +12,7 @@ import {
 } from '@/components/landing/Sections';
 import {
   PAGES,
-  breadcrumbNode,
+  breadcrumbNodeFor,
   faqNode,
   graph,
   localBusinessNode,
@@ -48,14 +48,11 @@ const FAQ = [
 
 export default function ProsklitiriaGamouArtaPage() {
   return (
-    <PageShell>
+    <PageShell pageKey="arta">
       <JsonLd
         data={graph(
           webPageNode('arta'),
-          breadcrumbNode([
-            { name: 'Αρχική', path: '/' },
-            { name: 'Προσκλητήρια Γάμου Άρτα', path: PAGES.arta.path },
-          ]),
+          breadcrumbNodeFor('arta'),
           localBusinessNode,
           serviceNode,
           faqNode(PAGES.arta.path, FAQ),
@@ -180,7 +177,7 @@ export default function ProsklitiriaGamouArtaPage() {
       <Cta
         href="/request"
         label="Ζητήστε προσφορά →"
-        secondary={{ href: '/ioanna-alexandros', label: 'Δείτε demo' }}
+        secondary={{ href: PAGES.ioanna.path, label: 'Δείτε ένα πραγματικό demo' }}
       />
 
       <Faq items={FAQ} />

@@ -13,7 +13,7 @@ import {
 } from '@/components/landing/Sections';
 import {
   PAGES,
-  breadcrumbNode,
+  breadcrumbNodeFor,
   faqNode,
   graph,
   howToNode,
@@ -68,17 +68,11 @@ const FAQ = [
 
 export default function PsifiakesProskliseisEkdiloseonPage() {
   return (
-    <PageShell>
+    <PageShell pageKey="ekdiloseis">
       <JsonLd
         data={graph(
           webPageNode('ekdiloseis'),
-          breadcrumbNode([
-            { name: 'Αρχική', path: '/' },
-            {
-              name: 'Ψηφιακές Προσκλήσεις Εκδηλώσεων',
-              path: PAGES.ekdiloseis.path,
-            },
-          ]),
+          breadcrumbNodeFor('ekdiloseis'),
           serviceNodeFor({
             id: 'service-ekdiloseis',
             name: 'Ψηφιακές Προσκλήσεις Εκδηλώσεων & Εταιρικών Events',

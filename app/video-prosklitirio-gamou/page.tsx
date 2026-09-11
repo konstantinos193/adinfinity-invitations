@@ -1,5 +1,6 @@
 import JsonLd from '@/components/JsonLd';
 import RelatedLinks from '@/components/RelatedLinks';
+import ProductFacts from '@/components/landing/ProductFacts';
 import {
   Callout,
   Cta,
@@ -12,7 +13,7 @@ import {
 } from '@/components/landing/Sections';
 import {
   PAGES,
-  breadcrumbNode,
+  breadcrumbNodeFor,
   faqNode,
   graph,
   pageMetadata,
@@ -47,17 +48,11 @@ const FAQ = [
 
 export default function VideoProsklitirioGamouPage() {
   return (
-    <PageShell>
+    <PageShell pageKey="videoProsklitirio">
       <JsonLd
         data={graph(
           webPageNode('videoProsklitirio'),
-          breadcrumbNode([
-            { name: 'Αρχική', path: '/' },
-            {
-              name: 'Video Προσκλητήριο Γάμου',
-              path: PAGES.videoProsklitirio.path,
-            },
-          ]),
+          breadcrumbNodeFor('videoProsklitirio'),
           serviceNode,
           faqNode(PAGES.videoProsklitirio.path, FAQ),
         )}
@@ -133,6 +128,12 @@ export default function VideoProsklitirioGamouPage() {
           μας ό,τι έχετε και σας προτείνουμε τι μπορεί να βγει από αυτό.
         </p>
       </Callout>
+
+      <ProductFacts
+        product="Video Προσκλητήριο"
+        customise="Το βίντεο (YouTube ή Vimeo), τα κείμενα κάτω από αυτό, χρώματα και γραμματοσειρά της μπάρας γρήγορων ενεργειών και των καρτών εκδηλώσεων, και προαιρετικά προστασία με PIN. Αν δεν έχετε βίντεο, συζητάμε τη δημιουργία του στην προσφορά."
+        delivery="Είναι ένα link, όχι αρχείο βίντεο. Το στέλνετε σε Viber, WhatsApp, Messenger, SMS ή email και ανοίγει με το βίντεο ως πρώτη οθόνη, χωρίς να κατεβάσει τίποτα ο καλεσμένος."
+      />
 
       <Cta
         href="/request"

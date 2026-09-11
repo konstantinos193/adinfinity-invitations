@@ -12,7 +12,7 @@ import {
 } from '@/components/landing/Sections';
 import {
   PAGES,
-  breadcrumbNode,
+  breadcrumbNodeFor,
   faqNode,
   graph,
   pageMetadata,
@@ -43,17 +43,11 @@ const FAQ = [
 
 export default function ProsklitirioEpeteiouPage() {
   return (
-    <PageShell>
+    <PageShell pageKey="epeteios">
       <JsonLd
         data={graph(
           webPageNode('epeteios'),
-          breadcrumbNode([
-            { name: 'Αρχική', path: '/' },
-            {
-              name: 'Ψηφιακό Προσκλητήριο Επετείου',
-              path: PAGES.epeteios.path,
-            },
-          ]),
+          breadcrumbNodeFor('epeteios'),
           serviceNodeFor({
             id: 'service-epeteios',
             name: 'Ψηφιακά Προσκλητήρια Επετείου Γάμου',
@@ -143,7 +137,7 @@ export default function ProsklitirioEpeteiouPage() {
       <Cta
         href="/request"
         label="Ζητήστε το προσκλητήριό σας →"
-        secondary={{ href: '/ioanna-alexandros', label: 'Δείτε demo' }}
+        secondary={{ href: PAGES.ioanna.path, label: 'Δείτε ένα πραγματικό demo' }}
       />
 
       <Faq items={FAQ} />

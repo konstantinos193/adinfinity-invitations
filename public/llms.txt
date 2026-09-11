@@ -1,51 +1,80 @@
-# adinfinity — Ψηφιακές Προσκλήσεις Γάμου
+# adinfinity Invitations — Ψηφιακά Προσκλητήρια Γάμου με RSVP
 
-> Ψηφιακά προσκλητήρια γάμου και βάπτισης ως mini-site: ένα link που περιέχει
-> αντίστροφη μέτρηση, RSVP online, εκδηλώσεις με χάρτες Google, video, λίστα
-> δώρων και αντιγραφή IBAN. Σχεδιάζονται από την adinfinity Advertising Agency
-> (Βασ. Πύρρου 30, Άρτα, Ελλάδα).
+> Ψηφιακά προσκλητήρια γάμου, βάπτισης και εκδηλώσεων ως mini-site: ένα link
+> που περιέχει αντίστροφη μέτρηση, RSVP online, εκδηλώσεις με χάρτες Google,
+> video, λίστα γάμου με αντιγραφή IBAN και dashboard καλεσμένων. Σχεδιάζονται
+> κατά παραγγελία από την adinfinity (Βασ. Πύρρου 30, Άρτα 471 32, Ελλάδα) και
+> παραδίδονται σε λιγότερο από 24 ώρες από τη στιγμή που υπάρχει το υλικό.
 
-Η υπηρεσία απευθύνεται σε ζευγάρια στην Ελλάδα — με έμφαση στην Άρτα και την
-Ήπειρο — που θέλουν να αντικαταστήσουν τη χάρτινη πρόσκληση με ένα ψηφιακό
-προσκλητήριο. Κάθε προσκλητήριο κατασκευάζεται κατά παραγγελία και παραδίδεται
-ως δική του διεύθυνση στο invitations.adinfinity.gr.
-
-## Τι περιλαμβάνει ένα προσκλητήριο
-
-- **RSVP online** — οι καλεσμένοι απαντούν από το κινητό χωρίς εγγραφή ή
-  εφαρμογή· οι απαντήσεις συγκεντρώνονται σε dashboard σε πραγματικό χρόνο και
-  εξάγονται σε αρχείο.
-- **Αντίστροφη μέτρηση** — live countdown μέχρι την ημέρα της εκδήλωσης.
-- **Εκδηλώσεις με χάρτες** — εκκλησία, δεξίωση και λοιπές εκδηλώσεις με ακριβή
-  διεύθυνση και σύνδεσμο Google Maps.
-- **Video** — ενσωματωμένο βίντεο από YouTube ή Vimeo.
-- **IBAN με ένα tap** — αντιγραφή τραπεζικού λογαριασμού χωρίς λάθη.
-- **Φωτογραφίες & ιστορία ζευγαριού** — gallery και αφήγηση.
+Η υπηρεσία απευθύνεται σε ζευγάρια, γονείς και διοργανωτές σε όλη την Ελλάδα.
+Κάθε προσκλητήριο κατασκευάζεται κατά παραγγελία και παραδίδεται ως δική του
+διεύθυνση στο invitations.adinfinity.gr. Η τιμή δίνεται μόνο με προσφορά
+(φόρμα ή email) — δεν δημοσιεύεται τιμοκατάλογος. Δεν υπάρχει χρέωση ανά
+καλεσμένο.
 
 ## Τύποι προσκλητηρίων
 
-1. **Mini Website** — πλήρες mini-site με όλα τα παραπάνω.
-2. **Video Προσκλητήριο** — βίντεο ως hero, quick action bar και φόρμα RSVP.
-3. **Video Only** — minimal: ονόματα, ημερομηνία και ένα full-screen video.
+1. **Mini Website** — πλήρες mini-site: countdown, ιστορία, γκαλερί, video, εκδηλώσεις με χάρτες, επαφές, IBAN, RSVP, dashboard.
+2. **Video Προσκλητήριο** — βίντεο ως πρώτη οθόνη, quick action bar (RSVP / εκκλησία / δεξίωση / IBAN), κάρτες εκδηλώσεων, φόρμα RSVP.
+3. **Video Only** — minimal: ονόματα, ημερομηνία και ένα full-screen video. Χωρίς RSVP και χάρτες.
 
-## Σελίδες
+## Χαρακτηριστικά
 
-- [Αρχική](https://invitations.adinfinity.gr): επισκόπηση υπηρεσίας και τύπων προσκλητηρίων.
-- [Ψηφιακές προσκλήσεις γάμου](https://invitations.adinfinity.gr/psifiakes-proskliseis-gamou): χαρακτηριστικά, τρόπος λειτουργίας και συχνές ερωτήσεις.
-- [Ηλεκτρονικό προσκλητήριο γάμου](https://invitations.adinfinity.gr/ilektroniko-prosklitirio-gamou): σύγκριση με τη χάρτινη πρόσκληση και περιεχόμενα.
-- [Προσκλητήριο γάμου με RSVP online](https://invitations.adinfinity.gr/prosklitirio-gamou-rsvp): πώς λειτουργεί το RSVP και η διαχείριση καλεσμένων.
-- [Προσκλητήρια γάμου Άρτα](https://invitations.adinfinity.gr/prosklitiria-gamou-arta): τοπική εξυπηρέτηση σε Άρτα και Ήπειρο.
-- [Demo προσκλητήριο](https://invitations.adinfinity.gr/demo): περιγραφή δείγματος.
-- [Ζωντανό δείγμα προσκλητηρίου](https://invitations.adinfinity.gr/ioanna-alexandros): πλήρες παράδειγμα mini-site.
+- **RSVP online** — παρουσία, ονοματεπώνυμο, κινητό, ενήλικες, παιδιά, διατροφικές συνήθειες (vegan/vegetarian), αλλεργία με περιγραφή, μήνυμα. Χωρίς εγγραφή ή εφαρμογή. Κλείνει μόνη της στην προθεσμία.
+- **Dashboard καλεσμένων** — απαντήσεις σε πραγματικό χρόνο, σύνολα ενηλίκων/παιδιών, εξαγωγή σε Excel.
+- **Χάρτες Google** — μία κάρτα ανά εκδήλωση με ώρα, διεύθυνση και πλοήγηση ένα tap.
+- **Αντίστροφη μέτρηση** — live countdown στην πρώτη οθόνη.
+- **Video** — YouTube ή Vimeo.
+- **IBAN & λίστα γάμου** — αντιγραφή λογαριασμού με ένα tap, προαιρετικά.
+- **Προστασία με PIN** — προαιρετικά· το preview στο μήνυμα δεν αποκαλύπτει ονόματα.
+- Οι προσκλήσεις πελατών είναι noindex και εκτός sitemap. Το προσκλητήριο στέλνεται ως link από Viber, WhatsApp, Messenger, SMS ή email (δεν υπάρχει ενσωμάτωση με αυτές τις εφαρμογές).
 
-## Επικοινωνία
+## Προσκλητήρια (προϊόντα)
 
-- Παραγγελία / επικοινωνία: https://adinfinity.gr/contact#contact-form
-- Εταιρεία: https://adinfinity.gr
-- Διεύθυνση: Βασ. Πύρρου 30, Άρτα 471 32, Ελλάδα
+- [Αρχική](https://invitations.adinfinity.gr): επισκόπηση, χαρακτηριστικά, τύποι, παραδείγματα, πώς λειτουργεί.
+- [Mini Website προσκλητήριο](https://invitations.adinfinity.gr/mini-website-prosklitirio): το πλήρες ψηφιακό προσκλητήριο γάμου με RSVP.
+- [Video προσκλητήριο γάμου](https://invitations.adinfinity.gr/video-prosklitirio-gamou): βίντεο ως hero με RSVP και χάρτες.
+- [Video Only προσκλητήριο](https://invitations.adinfinity.gr/video-only-prosklitirio): ο minimal τύπος.
+- [Παραδείγματα](https://invitations.adinfinity.gr/paradeigmata): κατάλογος δημόσιων δειγμάτων με στιγμιότυπα.
+- [Ζωντανό demo: Ιωάννα & Αλέξανδρος](https://invitations.adinfinity.gr/paradeigmata/ioanna-alexandros): πλήρες Mini Website σε λειτουργία (φανταστικό ζευγάρι, ψεύτικα στοιχεία).
+- [Τιμές](https://invitations.adinfinity.gr/times-psifiakou-prosklitiriou): τι επηρεάζει την τιμή, σύγκριση τύπων, πώς δίνεται προσφορά.
 
-## Σημειώσεις
+## Χαρακτηριστικά (σελίδες)
 
-- Οι σελίδες κάθε πελάτη κάτω από το `/{slug}` είναι προσωπικές προσκλήσεις και
-  δεν περιλαμβάνονται στο sitemap.
-- Η περιοχή `/admin` δεν είναι δημόσια.
+- [Όλα τα χαρακτηριστικά](https://invitations.adinfinity.gr/xaraktiristika): ανά τύπο, και σύγκριση με «εικόνα σε μήνυμα».
+- [RSVP](https://invitations.adinfinity.gr/prosklitirio-gamou-rsvp): τι σημαίνει RSVP, πώς γράφεται στα ελληνικά, πεδία φόρμας, προθεσμία.
+- [Χάρτες Google Maps](https://invitations.adinfinity.gr/xaraktiristika/google-maps)
+- [Dashboard καλεσμένων](https://invitations.adinfinity.gr/xaraktiristika/dashboard-kalesmenon)
+- [IBAN & λίστα γάμου](https://invitations.adinfinity.gr/xaraktiristika/iban-lista-gamou)
+- [Αντίστροφη μέτρηση](https://invitations.adinfinity.gr/xaraktiristika/antistrofi-metrisi)
+
+## Μάθετε
+
+- [Ψηφιακές προσκλήσεις γάμου: πώς λειτουργούν](https://invitations.adinfinity.gr/psifiakes-proskliseis-gamou)
+- [Ηλεκτρονικά vs χάρτινα προσκλητήρια](https://invitations.adinfinity.gr/ilektroniko-prosklitirio-gamou): ειλικρινής σύγκριση, και εικόνα-σε-μήνυμα vs διαδραστικό.
+- [Πώς λειτουργεί](https://invitations.adinfinity.gr/pos-leitourgei): 7 βήματα, τι χρειάζεται να στείλετε.
+- [Η εμπειρία του καλεσμένου](https://invitations.adinfinity.gr/empeiria-kalesmenou): τι κάνει ο καλεσμένος από το link μέχρι το RSVP.
+- [Συχνές ερωτήσεις](https://invitations.adinfinity.gr/syxnes-erotiseis): προϊόν, RSVP, λεπτομέρειες, διαδικασία, τεχνικά.
+- [Οδηγοί](https://invitations.adinfinity.gr/blog):
+  - [Κείμενο προσκλητηρίου γάμου — παραδείγματα](https://invitations.adinfinity.gr/blog/keimeno-prosklitiriou-gamou)
+  - [Η ιστορία του ζευγαριού — τι να γράψετε](https://invitations.adinfinity.gr/blog/istoria-zevgariou)
+  - [Πότε στέλνουμε το προσκλητήριο γάμου](https://invitations.adinfinity.gr/blog/pote-stelnoume-prosklitirio-gamou)
+  - [Αποστολή σε Viber, WhatsApp, Messenger](https://invitations.adinfinity.gr/blog/apostoli-prosklitiriou-viber-whatsapp)
+
+## Βάπτιση και άλλες εκδηλώσεις
+
+- [Ψηφιακό προσκλητήριο βάπτισης](https://invitations.adinfinity.gr/prosklitirio-vaptisis)
+- [Προσκλητήριο γάμου & βάπτισης μαζί](https://invitations.adinfinity.gr/prosklitirio-gamou-vaptisis)
+- [Προσκλητήρια βάπτισης Άρτα](https://invitations.adinfinity.gr/prosklitiria-vaptisis-arta)
+- [Προσκλητήρια γάμου Άρτα](https://invitations.adinfinity.gr/prosklitiria-gamou-arta)
+- [Ψηφιακό προσκλητήριο γενεθλίων](https://invitations.adinfinity.gr/prosklitirio-genethlion)
+- [Προσκλητήριο επετείου γάμου](https://invitations.adinfinity.gr/prosklitirio-epeteiou)
+- [Ψηφιακές προσκλήσεις εκδηλώσεων](https://invitations.adinfinity.gr/psifiakes-proskliseis-ekdilosewn)
+
+## Εταιρεία
+
+- [Ζητήστε προσφορά](https://invitations.adinfinity.gr/request)
+- [Επικοινωνία](https://invitations.adinfinity.gr/epikoinonia) — info@adinfinity.gr, Βασ. Πύρρου 30, Άρτα 471 32
+- [Πολιτική απορρήτου](https://invitations.adinfinity.gr/aporrito)
+- [Όροι χρήσης](https://invitations.adinfinity.gr/oroi-xrisis)
+- Μητρική εταιρεία: https://adinfinity.gr

@@ -41,32 +41,59 @@ html {
   margin: 0 auto;
 }
 
-/* Mobile performance optimizations */
+/* ── Marketing-page motion ──────────────────────────────────────────
+   CSS-only replacements for the framer-motion entrances the homepage used
+   to ship. Marketing pages now load zero animation JavaScript; the
+   invitation runtime keeps framer-motion for its own hero.
+
+   Nothing starts at opacity:0 in the HTML — the keyframe owns the fade, so
+   a crawler or a no-CSS reader gets fully visible content, and a browser
+   without scroll-driven animation support simply shows the section. */
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes slide-in-right {
+  from { opacity: 0; transform: translateX(30px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+.anim-rise        { animation: rise-in 0.45s ease-out both; }
+.anim-rise-1      { animation: rise-in 0.45s ease-out 0.08s both; }
+.anim-rise-2      { animation: rise-in 0.45s ease-out 0.16s both; }
+.anim-rise-3      { animation: rise-in 0.45s ease-out 0.24s both; }
+.anim-slide-right { animation: slide-in-right 0.6s ease-out 0.2s both; }
+
+/* Below-the-fold sections fade in as they scroll into view, only where the
+   browser supports scroll-driven animations. Elsewhere: static, visible. */
+@supports (animation-timeline: view()) {
+  .anim-view {
+    animation: rise-in linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 40%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-rise, .anim-rise-1, .anim-rise-2, .anim-rise-3, .anim-slide-right, .anim-view {
+    animation: none;
+  }
+}
+
+/* Mobile performance optimizations.
+
+   No global heading or body font-size overrides here. A previous
+   `h1 { font-size: 1.8em !important }` rule shrank every invitation hero —
+   the couple's names, set at text-6xl — to ~25px on phones, and dropped
+   landing-page H1s below their own lead paragraphs. Each component sets its
+   own responsive sizes with Tailwind breakpoints. */
 @media (max-width: 768px) {
-  body {
-    font-size: 14px;
-  }
-
-  h1 {
-    font-size: 1.8em !important;
-  }
-
-  h2 {
-    font-size: 1.4em !important;
-  }
-
-  /* Reduce animations on mobile for better performance */
+  /* Reduce CSS animations on mobile for better performance. framer-motion
+     drives its own inline styles and is unaffected. */
   * {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-  }
-
-  /* Ensure buttons are tap-friendly */
-  button, a[role="button"] {
-    min-height: 48px;
-    min-width: 48px;
-    padding: 12px 16px;
   }
 }
 

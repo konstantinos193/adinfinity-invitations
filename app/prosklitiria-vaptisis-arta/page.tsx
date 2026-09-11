@@ -12,7 +12,7 @@ import {
 } from '@/components/landing/Sections';
 import {
   PAGES,
-  breadcrumbNode,
+  breadcrumbNodeFor,
   faqNode,
   graph,
   localBusinessNode,
@@ -44,17 +44,11 @@ const FAQ = [
 
 export default function ProsklitiriaVaptisisArtaPage() {
   return (
-    <PageShell>
+    <PageShell pageKey="vaptisiArta">
       <JsonLd
         data={graph(
           webPageNode('vaptisiArta'),
-          breadcrumbNode([
-            { name: 'Αρχική', path: '/' },
-            {
-              name: 'Προσκλητήρια Βάπτισης Άρτα',
-              path: PAGES.vaptisiArta.path,
-            },
-          ]),
+          breadcrumbNodeFor('vaptisiArta'),
           localBusinessNode,
           serviceNodeFor({
             id: 'service-vaptisi-arta',

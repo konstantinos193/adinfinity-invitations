@@ -6,6 +6,7 @@ import { getInvitation } from '@/lib/api';
 import { isLocked } from '@/lib/types';
 import { accessCookieName } from '@/lib/access-cookie';
 import PinGate from '@/components/PinGate';
+import ExpiredInvitation from '@/components/ExpiredInvitation';
 import InvitationHero from '@/components/InvitationHero';
 import OurStory from '@/components/OurStory';
 import EventsSection from '@/components/EventsSection';
@@ -137,6 +138,12 @@ export default async function InvitationPage({ params }: Props) {
   }
 
   const invitation = response;
+
+  // Expired invitations get a dedicated, neutral screen instead of rendering
+  // a dead wedding page forever. The route is already noindex.
+  if (invitation.status === 'EXPIRED') {
+    return <ExpiredInvitation />;
+  }
 
   if (invitation.invitationType === 'VIDEO') {
     return (

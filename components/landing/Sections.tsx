@@ -1,5 +1,9 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
+import Breadcrumbs from '@/components/site/Breadcrumbs';
+import SiteFooter from '@/components/site/SiteFooter';
+import SiteHeader from '@/components/site/SiteHeader';
+import { breadcrumbFor, type PageKey } from '@/lib/seo';
 
 /* ────────────────────────────────────────────────────────────────
    Shared building blocks for the marketing landing pages.
@@ -11,10 +15,34 @@ import type { ReactNode } from 'react';
    pages parked in "Crawled – currently not indexed" to begin with.
    ──────────────────────────────────────────────────────────────── */
 
-export function PageShell({ children }: { children: ReactNode }) {
+/**
+ * Page chrome: header, visible breadcrumb, content column, footer.
+ *
+ * `pageKey` drives the breadcrumb so the trail shown here is the same one
+ * the page passes to `breadcrumbNodeFor(pageKey)`.
+ */
+export function PageShell({
+  pageKey,
+  children,
+  wide = false,
+}: {
+  pageKey: PageKey;
+  children: ReactNode;
+  /** Opt out of the 4xl prose column (e.g. the request form). */
+  wide?: boolean;
+}) {
   return (
-    <div className="min-h-screen bg-[#07141C] text-white">
-      <div className="container mx-auto px-4 py-24 max-w-4xl">{children}</div>
+    <div className="min-h-screen bg-[#07141C] text-white flex flex-col">
+      <SiteHeader />
+      <main
+        className={`container mx-auto px-4 pt-10 pb-24 flex-1 ${
+          wide ? 'max-w-5xl' : 'max-w-4xl'
+        }`}
+      >
+        <Breadcrumbs trail={breadcrumbFor(pageKey)} />
+        {children}
+      </main>
+      <SiteFooter />
     </div>
   );
 }

@@ -1,10 +1,10 @@
 import { OG_CONTENT_TYPE, OG_SIZE, renderOgImage } from '@/lib/og';
 import { PAGES } from '@/lib/seo';
 
-export const alt = PAGES.demo.title;
+export const alt = PAGES.dashboard.title;
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
 
 export default function Image() {
-  return renderOgImage(PAGES.demo.ogHeadline, PAGES.demo.ogSub);
+  return renderOgImage(PAGES.dashboard.ogHeadline, PAGES.dashboard.ogSub);
 }

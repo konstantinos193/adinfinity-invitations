@@ -1,5 +1,7 @@
 import JsonLd from '@/components/JsonLd';
 import RelatedLinks from '@/components/RelatedLinks';
+import ProductFacts from '@/components/landing/ProductFacts';
+import Screenshot from '@/components/site/Screenshot';
 import {
   Callout,
   Cta,
@@ -12,7 +14,7 @@ import {
 } from '@/components/landing/Sections';
 import {
   PAGES,
-  breadcrumbNode,
+  breadcrumbNodeFor,
   faqNode,
   graph,
   pageMetadata,
@@ -47,17 +49,11 @@ const FAQ = [
 
 export default function MiniWebsiteProsklitirioPage() {
   return (
-    <PageShell>
+    <PageShell pageKey="miniWebsite">
       <JsonLd
         data={graph(
           webPageNode('miniWebsite'),
-          breadcrumbNode([
-            { name: 'Αρχική', path: '/' },
-            {
-              name: 'Mini Website Προσκλητήριο',
-              path: PAGES.miniWebsite.path,
-            },
-          ]),
+          breadcrumbNodeFor('miniWebsite'),
           serviceNode,
           faqNode(PAGES.miniWebsite.path, FAQ),
         )}
@@ -151,10 +147,23 @@ export default function MiniWebsiteProsklitirioPage() {
         </p>
       </Callout>
 
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
+        <Screenshot shot="hero" />
+        <Screenshot shot="story" />
+        <Screenshot shot="maps" />
+        <Screenshot shot="rsvp" />
+      </div>
+
+      <ProductFacts
+        product="Mini Website"
+        customise="Χρώματα, γραμματοσειρά, φόντο ή φωτογραφίες στην πρώτη οθόνη, ποιες ενότητες εμφανίζονται και με ποια σειρά, τα κείμενα, και προαιρετικά μουσική και προστασία με PIN. Δεν είναι πρότυπο — στήνεται για εσάς."
+        delivery="Είναι ένα link. Το στέλνετε από το δικό σας Viber, WhatsApp, Messenger, SMS ή email, προσωπικά ή σε ομάδα· ο καλεσμένος το ανοίγει χωρίς εφαρμογή."
+      />
+
       <Cta
         href="/request"
         label="Ζητήστε το mini website σας →"
-        secondary={{ href: '/ioanna-alexandros', label: 'Δείτε demo' }}
+        secondary={{ href: PAGES.ioanna.path, label: 'Δείτε ένα πραγματικό demo' }}
       />
 
       <Faq items={FAQ} />

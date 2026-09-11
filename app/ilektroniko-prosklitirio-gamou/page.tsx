@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import JsonLd from '@/components/JsonLd';
 import RelatedLinks from '@/components/RelatedLinks';
 import {
@@ -13,7 +14,7 @@ import {
 } from '@/components/landing/Sections';
 import {
   PAGES,
-  breadcrumbNode,
+  breadcrumbNodeFor,
   faqNode,
   graph,
   pageMetadata,
@@ -48,17 +49,11 @@ const FAQ = [
 
 export default function IlektronikoProsklitirioGamouPage() {
   return (
-    <PageShell>
+    <PageShell pageKey="ilektroniko">
       <JsonLd
         data={graph(
           webPageNode('ilektroniko'),
-          breadcrumbNode([
-            { name: 'Αρχική', path: '/' },
-            {
-              name: 'Ηλεκτρονικό Προσκλητήριο Γάμου',
-              path: PAGES.ilektroniko.path,
-            },
-          ]),
+          breadcrumbNodeFor('ilektroniko'),
           serviceNode,
           faqNode(PAGES.ilektroniko.path, FAQ),
         )}
@@ -81,6 +76,32 @@ export default function IlektronikoProsklitirioGamouPage() {
           </>
         }
       />
+
+      <H2>«Ηλεκτρονικό» δεν σημαίνει «μια εικόνα σε μήνυμα»</H2>
+      <Prose>
+        <p>
+          Πριν από τη σύγκριση, μια διάκριση που συχνά χάνεται. Πολλά
+          «ηλεκτρονικά προσκλητήρια» είναι η χάρτινη πρόσκληση σε JPG, σταλμένη
+          σε Viber. Είναι φθηνό και γρήγορο, αλλά έχει τα μειονεκτήματα και
+          των δύο κόσμων: ούτε αντικείμενο είναι, ούτε κάνει κάτι. Οι
+          απαντήσεις έρχονται ακόμη με τηλέφωνα, η διεύθυνση ακόμη
+          πληκτρολογείται σε χάρτη, και η αλλαγή ώρας ακόμη σημαίνει νέα εικόνα
+          σε όλους.
+        </p>
+        <p>
+          Η σύγκριση παρακάτω αφορά το{' '}
+          <Link href={PAGES.miniWebsite.path} className="text-[#01FFFF] underline underline-offset-4">
+            διαδραστικό ηλεκτρονικό προσκλητήριο
+          </Link>
+          : μια σελίδα με δική της διεύθυνση, φόρμα RSVP, χάρτες, countdown
+          και IBAN που αντιγράφεται. Η διαφορά εικόνας και σελίδας, ενότητα
+          προς ενότητα, στη σελίδα{' '}
+          <Link href={PAGES.xaraktiristika.path} className="text-[#01FFFF] underline underline-offset-4">
+            χαρακτηριστικά
+          </Link>
+          .
+        </p>
+      </Prose>
 
       <H2>Η σύγκριση</H2>
       <ComparisonTable
@@ -196,7 +217,7 @@ export default function IlektronikoProsklitirioGamouPage() {
       <Cta
         href="/request"
         label="Ζητήστε το προσκλητήριό σας →"
-        secondary={{ href: '/ioanna-alexandros', label: 'Δείτε demo' }}
+        secondary={{ href: PAGES.ioanna.path, label: 'Δείτε ένα πραγματικό demo' }}
       />
 
       <Faq items={FAQ} />

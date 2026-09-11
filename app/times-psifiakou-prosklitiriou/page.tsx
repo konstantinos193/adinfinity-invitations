@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import JsonLd from '@/components/JsonLd';
 import RelatedLinks from '@/components/RelatedLinks';
 import {
@@ -12,9 +13,9 @@ import {
   Prose,
 } from '@/components/landing/Sections';
 import {
-  PACKAGES_FROM_EUR,
+  CONTACT_EMAIL,
   PAGES,
-  breadcrumbNode,
+  breadcrumbNodeFor,
   faqNode,
   graph,
   pageMetadata,
@@ -53,14 +54,11 @@ const FAQ = [
 
 export default function TimesPsifiakouProsklitiriouPage() {
   return (
-    <PageShell>
+    <PageShell pageKey="times">
       <JsonLd
         data={graph(
           webPageNode('times'),
-          breadcrumbNode([
-            { name: 'Αρχική', path: '/' },
-            { name: 'Τιμές Ψηφιακού Προσκλητηρίου', path: PAGES.times.path },
-          ]),
+          breadcrumbNodeFor('times'),
           serviceNode,
           faqNode(PAGES.times.path, FAQ),
         )}
@@ -84,17 +82,24 @@ export default function TimesPsifiakouProsklitiriouPage() {
         }
       />
 
-      {PACKAGES_FROM_EUR !== null && (
-        <Callout title="Πακέτα από">
-          <p className="text-3xl font-bold text-[#01FFFF]">
-            €{PACKAGES_FROM_EUR}
-          </p>
-          <p>
-            Η τελική τιμή διαμορφώνεται ανάλογα με τον τύπο της πρόσκλησης και το
-            υλικό που θα χρειαστεί.
-          </p>
-        </Callout>
-      )}
+      <Callout title="Η τιμή δίνεται με προσφορά">
+        <p>
+          Δεν δημοσιεύουμε τιμοκατάλογο. Μας λέτε τι χρειάζεστε — τύπο
+          προσκλητηρίου, ημερομηνία, τι υλικό έχετε — και σας απαντάμε με
+          συγκεκριμένη πρόταση και τιμή. Η προσφορά είναι δωρεάν και δεν σας
+          δεσμεύει.
+        </p>
+        <p>
+          <Link href={PAGES.request.path} className="text-[#01FFFF] underline underline-offset-4">
+            Ζητήστε προσφορά
+          </Link>{' '}
+          ή γράψτε μας στο{' '}
+          <a href={`mailto:${CONTACT_EMAIL}`} className="text-[#01FFFF] underline underline-offset-4">
+            {CONTACT_EMAIL}
+          </a>
+          .
+        </p>
+      </Callout>
 
       <H2>Τι επηρεάζει το κόστος</H2>
       <FeatureList
@@ -164,6 +169,65 @@ export default function TimesPsifiakouProsklitiriouPage() {
           },
         ]}
       />
+
+      <H2 id="sygkrisi">Ποιο ψηφιακό προσκλητήριο ταιριάζει στον γάμο σας;</H2>
+      <Prose>
+        <p>
+          Οι τρεις τύποι διαφέρουν στο πόση πληροφορία κρατούν — και αυτό
+          είναι που καθορίζει κυρίως τον χρόνο εργασίας, άρα και την τιμή.
+          Χωρίς νούμερα, γιατί η προσφορά είναι προσωπική· με τα κριτήρια που
+          τη διαμορφώνουν:
+        </p>
+      </Prose>
+      <div className="overflow-x-auto mb-8 rounded-xl border border-[#01FFFF]/15">
+        <table className="w-full text-left border-collapse min-w-[40rem]">
+          <thead>
+            <tr className="bg-[#071218]/80">
+              <th className="p-4 font-semibold text-white/60"> </th>
+              <th className="p-4 font-semibold text-[#01FFFF]">
+                <Link href={PAGES.miniWebsite.path}>Mini Website</Link>
+              </th>
+              <th className="p-4 font-semibold text-[#01FFFF]">
+                <Link href={PAGES.videoProsklitirio.path}>Video Προσκλητήριο</Link>
+              </th>
+              <th className="p-4 font-semibold text-[#01FFFF]">
+                <Link href={PAGES.videoOnly.path}>Video Only</Link>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {[
+              ['Για ποιους', 'Όλες οι πληροφορίες σε ένα μέρος', 'Δυνατό βίντεο + τα πρακτικά', 'Κομψή, minimal αναγγελία'],
+              ['RSVP & dashboard', '✓', '✓', '✗'],
+              ['Χάρτες Google', '✓', '✓', '✗'],
+              ['Ιστορία & γκαλερί', '✓', '✗', '✗'],
+              ['Video', 'Μέσα στη σελίδα', 'Πρώτη οθόνη', 'Full-screen, μόνο αυτό'],
+              ['IBAN & λίστα γάμου', '✓', '✓', '✗'],
+              ['Countdown', '✓', '✓', '✗'],
+              ['Τι επηρεάζει την τιμή', 'Αριθμός ενοτήτων, φωτογραφίες, εκδηλώσεις', 'Αν υπάρχει έτοιμο βίντεο', 'Αν υπάρχει έτοιμο βίντεο'],
+              ['Χρόνος εργασίας', 'Ο μεγαλύτερος', 'Μεσαίος', 'Ο μικρότερος'],
+            ].map(([label, a, b, c]) => (
+              <tr key={label} className="border-t border-[#01FFFF]/10">
+                <th scope="row" className="p-4 font-medium text-white/80">{label}</th>
+                <td className="p-4 text-white/70">{a}</td>
+                <td className="p-4 text-white/70">{b}</td>
+                <td className="p-4 text-white/50">{c}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <Prose>
+        <p>
+          Ο κανόνας του αντίχειρα: αν οι καλεσμένοι σας χρειάζονται
+          πληροφορίες (πολλοί από άλλη πόλη, πρόγραμμα με περισσότερα μέρη,
+          χώρος που δεν βρίσκεται εύκολα), Mini Website. Αν έχετε ήδη ένα
+          βίντεο που σας εκφράζει και θέλετε RSVP, Video Προσκλητήριο. Αν
+          θέλετε μόνο μια όμορφη αναγγελία και μαζεύετε τις απαντήσεις αλλιώς,
+          Video Only. Δεν είστε σίγουροι; Διαλέξτε «δεν έχω αποφασίσει» στη
+          φόρμα και σας προτείνουμε εμείς.
+        </p>
+      </Prose>
 
       <H2>Πώς δίνουμε προσφορά</H2>
       <Prose>

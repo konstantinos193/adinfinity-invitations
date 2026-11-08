@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  output: 'standalone',
   async redirects() {
     return [
       // Protocol + www normalisation is handled by proxy.ts at the edge.

@@ -61,6 +61,9 @@ export const metadata: Metadata = {
       'max-video-preview': -1,
     },
   },
+  verification: {
+    google: 'jtMtOJZf8BIpM68R5nn5ZSR4YqqnbplmWlIjHlzPArA',
+  },
 };
 
 export const viewport: Viewport = {

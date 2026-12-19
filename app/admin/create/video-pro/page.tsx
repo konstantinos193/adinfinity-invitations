@@ -10,6 +10,7 @@ import { supabase, COVER_BUCKET } from '@/lib/supabase';
 import CoverImageUpload from '@/components/CoverImageUpload';
 import MusicUpload from '@/components/MusicUpload';
 import VideoUpload from '@/components/VideoUpload';
+import { apiErrorMessage, errorMessage } from '@/lib/errors';
 
 type EventCategory = 'WEDDING' | 'BAPTISM' | 'WEDDING_BAPTISM';
 type EventType = 'CEREMONY' | 'RECEPTION';
@@ -206,8 +207,8 @@ export default function VideoProCreatePage() {
       document.fonts.add(ff);
       setCustomFontUrl(url);
       setFontFamily('CustomWeddingFont');
-    } catch (e: any) {
-      setCustomFontError(e?.message ?? 'Αποτυχία μεταφόρτωσης.');
+    } catch (e) {
+      setCustomFontError(errorMessage(e, 'Αποτυχία μεταφόρτωσης.'));
     } finally {
       setCustomFontUploading(false);
     }
@@ -273,9 +274,8 @@ export default function VideoProCreatePage() {
         })),
       });
       router.push('/admin');
-    } catch (err: any) {
-      const msg = err?.response?.data?.message;
-      setError(Array.isArray(msg) ? msg.join(', ') : (msg ?? 'Σφάλμα κατά την αποθήκευση.'));
+    } catch (err) {
+      setError(apiErrorMessage(err, 'Σφάλμα κατά την αποθήκευση.'));
     } finally {
       setLoading(false);
     }
@@ -637,7 +637,7 @@ export default function VideoProCreatePage() {
               </div>
               <div>
                 <label className={lbl}>Κατάσταση</label>
-                <select className={inp} value={status} onChange={(e) => setStatus(e.target.value as any)}>
+                <select className={inp} value={status} onChange={(e) => setStatus(e.target.value as typeof status)}>
                   <option value="DRAFT">Προσχέδιο</option>
                   <option value="ACTIVE">Ενεργή</option>
                 </select>

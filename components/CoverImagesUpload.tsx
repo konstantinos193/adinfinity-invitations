@@ -3,6 +3,7 @@
 import { useCallback, useRef, useState } from 'react';
 import { UploadCloud, X, Loader2, GripVertical } from 'lucide-react';
 import { supabase, COVER_BUCKET } from '@/lib/supabase';
+import { errorMessage } from '@/lib/errors';
 
 interface Props {
   values: string[];
@@ -42,8 +43,8 @@ export default function CoverImagesUpload({ values, onChange, max = 8 }: Props) 
     try {
       const urls = await Promise.all(toUpload.map(uploadFile));
       onChange([...values, ...urls.filter(Boolean) as string[]]);
-    } catch (e: any) {
-      setError(e?.message ?? 'Αποτυχία μεταφόρτωσης.');
+    } catch (e) {
+      setError(errorMessage(e, 'Αποτυχία μεταφόρτωσης.'));
     } finally {
       setUploading(false);
     }

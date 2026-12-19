@@ -14,6 +14,24 @@ const BG_GRADIENTS: Record<string, string> = {
   'golden':     'linear-gradient(135deg,#1e1000 0%,#3d2400 50%,#6b4400 100%)',
 };
 
+// Background bubbles for invitations without photos. A fixed pseudo-random
+// layout rather than Math.random() in render: the server and the browser draw
+// the same markup (no hydration mismatch) and a re-render does not reshuffle them.
+const BUBBLES = Array.from({ length: 20 }, (_, i) => {
+  const rand = (salt: number) => {
+    const x = Math.sin((i + 1) * 12.9898 + salt * 78.233) * 43758.5453;
+    return x - Math.floor(x);
+  };
+  return {
+    width: rand(1) * 120 + 40,
+    height: rand(2) * 120 + 40,
+    top: `${rand(3) * 100}%`,
+    left: `${rand(4) * 100}%`,
+    duration: rand(5) * 4 + 3,
+    delay: rand(6) * 3,
+  };
+});
+
 const GOOGLE_FONTS_URL =
   'https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700' +
   '&family=EB+Garamond:ital,wght@0,400;0,600;1,400;1,600' +
@@ -137,18 +155,13 @@ export default function InvitationHero({
       {/* Gradient background (no images) */}
       {!hasImages && (
         <div className="absolute inset-0 pointer-events-none overflow-hidden">
-          {[...Array(20)].map((_, i) => (
+          {BUBBLES.map((b, i) => (
             <motion.div
               key={i}
               className="absolute rounded-full bg-white/5"
-              style={{
-                width: Math.random() * 120 + 40,
-                height: Math.random() * 120 + 40,
-                top: `${Math.random() * 100}%`,
-                left: `${Math.random() * 100}%`,
-              }}
+              style={{ width: b.width, height: b.height, top: b.top, left: b.left }}
               animate={{ y: [0, -20, 0], opacity: [0.3, 0.6, 0.3] }}
-              transition={{ duration: Math.random() * 4 + 3, repeat: Infinity, delay: Math.random() * 3 }}
+              transition={{ duration: b.duration, repeat: Infinity, delay: b.delay }}
             />
           ))}
         </div>

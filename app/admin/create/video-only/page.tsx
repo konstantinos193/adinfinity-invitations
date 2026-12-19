@@ -8,6 +8,7 @@ import { format } from 'date-fns';
 import { el } from 'date-fns/locale';
 import CoverImageUpload from '@/components/CoverImageUpload';
 import VideoUpload from '@/components/VideoUpload';
+import { apiErrorMessage } from '@/lib/errors';
 
 const inp = 'w-full bg-[#07141C] border border-[#01FFFF]/20 rounded-xl px-4 py-2.5 text-sm text-white placeholder:text-white/25 focus:outline-none focus:ring-2 focus:ring-[#01FFFF]/30 focus:border-[#01FFFF]/40 transition-colors';
 const lbl = 'block text-xs font-medium text-white/50 mb-1 uppercase tracking-wide';
@@ -114,9 +115,8 @@ export default function VideoOnlyCreatePage() {
         invitationType: 'VIDEO',
       });
       router.push('/admin');
-    } catch (err: any) {
-      const msg = err?.response?.data?.message;
-      setError(Array.isArray(msg) ? msg.join(', ') : (msg ?? 'Σφάλμα κατά την αποθήκευση.'));
+    } catch (err) {
+      setError(apiErrorMessage(err, 'Σφάλμα κατά την αποθήκευση.'));
     } finally {
       setLoading(false);
     }
@@ -200,7 +200,7 @@ export default function VideoOnlyCreatePage() {
               </div>
               <div>
                 <label className={lbl}>Κατάσταση</label>
-                <select className={inp} value={status} onChange={(e) => setStatus(e.target.value as any)}>
+                <select className={inp} value={status} onChange={(e) => setStatus(e.target.value as typeof status)}>
                   <option value="DRAFT">Προσχέδιο</option>
                   <option value="ACTIVE">Ενεργή</option>
                 </select>

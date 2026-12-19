@@ -1,7 +1,8 @@
-FROM node:22-alpine AS base
+FROM node:26-alpine AS base
 ENV PNPM_HOME=/pnpm
 ENV PATH=$PNPM_HOME:$PATH
-RUN corepack enable && corepack prepare pnpm@10.15.0 --activate
+# corepack is no longer bundled with Node 25+, so pnpm comes from npm.
+RUN npm install -g pnpm@12.30.1
 
 FROM base AS deps
 WORKDIR /app
@@ -17,7 +18,7 @@ ARG NEXT_PUBLIC_API_URL
 ENV NEXT_PUBLIC_API_URL=$NEXT_PUBLIC_API_URL
 RUN pnpm build
 
-FROM node:22-alpine AS runner
+FROM node:26-alpine AS runner
 WORKDIR /app
 ENV NODE_ENV=production
 ENV PORT=3000 HOSTNAME=0.0.0.0

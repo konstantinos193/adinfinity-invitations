@@ -11,6 +11,7 @@ import { supabase, COVER_BUCKET } from '@/lib/supabase';
 import CoverImagesUpload from '@/components/CoverImagesUpload';
 import MusicUpload from '@/components/MusicUpload';
 import VideoUpload from '@/components/VideoUpload';
+import { apiErrorMessage, errorMessage } from '@/lib/errors';
 
 const inputCls = 'w-full bg-[#07141C] border border-[#01FFFF]/20 rounded-xl px-4 py-2.5 text-sm text-white placeholder:text-white/25 focus:outline-none focus:ring-2 focus:ring-[#01FFFF]/30 focus:border-[#01FFFF]/40 transition-colors';
 const labelCls = 'block text-xs font-medium text-white/50 mb-1 uppercase tracking-wide';
@@ -293,8 +294,8 @@ export default function AdminEditPage({ params }: { params: Promise<{ id: string
       document.fonts.add(ff);
       setCustomFontUrl(data.publicUrl);
       setFontFamily('CustomWeddingFont');
-    } catch (e: any) {
-      setCustomFontError(e?.message ?? 'Αποτυχία μεταφόρτωσης.');
+    } catch (e) {
+      setCustomFontError(errorMessage(e, 'Αποτυχία μεταφόρτωσης.'));
     } finally {
       setCustomFontUploading(false);
     }
@@ -367,9 +368,8 @@ export default function AdminEditPage({ params }: { params: Promise<{ id: string
           .map((g) => ({ ...g, bankName: g.bankName || undefined })),
       });
       router.push('/admin');
-    } catch (err: any) {
-      const msg = err?.response?.data?.message;
-      setError(Array.isArray(msg) ? msg.join(', ') : (msg ?? 'Σφάλμα αποθήκευσης.'));
+    } catch (err) {
+      setError(apiErrorMessage(err, 'Σφάλμα αποθήκευσης.'));
     } finally {
       setSaving(false);
     }

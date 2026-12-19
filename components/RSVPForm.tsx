@@ -3,7 +3,6 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Heart } from 'lucide-react';
-import { submitRsvp } from '@/lib/api';
 import type { CreateRsvpPayload } from '@/lib/types';
 
 interface Props {

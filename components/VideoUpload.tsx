@@ -1,8 +1,9 @@
 'use client';
 
 import { useCallback, useRef, useState } from 'react';
-import { UploadCloud, X, Loader2, Video } from 'lucide-react';
+import { X, Loader2, Video } from 'lucide-react';
 import { supabase, VIDEO_BUCKET } from '@/lib/supabase';
+import { errorMessage } from '@/lib/errors';
 
 interface Props {
   value: string;
@@ -39,8 +40,8 @@ export default function VideoUpload({ value, onChange }: Props) {
       if (upErr) throw upErr;
       const { data } = supabase.storage.from(VIDEO_BUCKET).getPublicUrl(path);
       onChange(data.publicUrl);
-    } catch (e: any) {
-      setError(e?.message ?? 'Αποτυχία αποφόρτωσης.');
+    } catch (e) {
+      setError(errorMessage(e, 'Αποτυχία αποφόρτωσης.'));
     } finally {
       setUploading(false);
     }

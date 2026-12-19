@@ -3,6 +3,7 @@
 import { useEffect, useState, use } from 'react';
 import { useRouter } from 'next/navigation';
 import { adminApi } from '@/lib/api';
+import type { Invitation } from '@/lib/types';
 import { ArrowLeft, Download, FileSpreadsheet, Inbox, AlertTriangle, X, MessageSquare } from 'lucide-react';
 import * as XLSX from 'xlsx';
 import { format } from 'date-fns';
@@ -66,7 +67,7 @@ export default function RsvpsPage({ params }: { params: Promise<{ id: string }> 
 
     Promise.all([
       adminApi(token).get<RSVP[]>(`/admin/invitations/${id}/rsvps`),
-      adminApi(token).get<any>(`/admin/invitations/${id}`),
+      adminApi(token).get<Pick<Invitation, 'brideName' | 'groomName'>>(`/admin/invitations/${id}`),
     ])
       .then(([rsvpRes, invRes]) => {
         setRsvps(rsvpRes.data);

@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useMemo } from 'react';
 import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 import { adminApi } from '@/lib/api';
 import type { Invitation, EventCategory } from '@/lib/types';
 import {
@@ -292,9 +293,9 @@ export default function AdminPage() {
             </p>
             {!search && statusFilter === 'ALL' && typeFilter === 'ALL' && categoryFilter === 'ALL' && (
               <div className="flex gap-3 justify-center mt-4">
-                <a href="/admin/create/wedding" className="text-rose-400 text-sm hover:underline flex items-center gap-1"><Heart size={13} /> Γάμος</a>
-                <a href="/admin/create/baptism" className="text-sky-400 text-sm hover:underline flex items-center gap-1"><Baby size={13} /> Βάπτιση</a>
-                <a href="/admin/create/wedding-baptism" className="text-violet-400 text-sm hover:underline flex items-center gap-1"><Sparkles size={13} /> Γαμοβάπτιση</a>
+                <Link href="/admin/create/wedding" className="text-rose-400 text-sm hover:underline flex items-center gap-1"><Heart size={13} /> Γάμος</Link>
+                <Link href="/admin/create/baptism" className="text-sky-400 text-sm hover:underline flex items-center gap-1"><Baby size={13} /> Βάπτιση</Link>
+                <Link href="/admin/create/wedding-baptism" className="text-violet-400 text-sm hover:underline flex items-center gap-1"><Sparkles size={13} /> Γαμοβάπτιση</Link>
               </div>
             )}
           </div>

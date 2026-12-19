@@ -3,6 +3,7 @@
 import { useCallback, useRef, useState } from 'react';
 import { UploadCloud, X, Loader2 } from 'lucide-react';
 import { supabase, COVER_BUCKET } from '@/lib/supabase';
+import { errorMessage } from '@/lib/errors';
 
 interface Props {
   value: string;
@@ -42,8 +43,8 @@ export default function CoverImageUpload({ value, onChange }: Props) {
       if (upErr) throw upErr;
       const { data } = supabase.storage.from(COVER_BUCKET).getPublicUrl(path);
       onChange(data.publicUrl);
-    } catch (e: any) {
-      setError(e?.message ?? 'Αποτυχία αποφόρτωσης.');
+    } catch (e) {
+      setError(errorMessage(e, 'Αποτυχία αποφόρτωσης.'));
     } finally {
       setUploading(false);
     }

@@ -12,6 +12,7 @@ import { supabase, COVER_BUCKET } from '@/lib/supabase';
 import CoverImagesUpload from '@/components/CoverImagesUpload';
 import MusicUpload from '@/components/MusicUpload';
 import VideoUpload from '@/components/VideoUpload';
+import { apiErrorMessage, errorMessage } from '@/lib/errors';
 
 type EventCategory = 'WEDDING' | 'BAPTISM' | 'WEDDING_BAPTISM';
 type EventType = 'CEREMONY' | 'RECEPTION';
@@ -257,8 +258,8 @@ export default function MiniWebCreatePage() {
       document.fonts.add(ff);
       setCustomFontUrl(url);
       setFontFamily('CustomWeddingFont');
-    } catch (e: any) {
-      setCustomFontError(e?.message ?? 'Αποτυχία μεταφόρτωσης.');
+    } catch (e) {
+      setCustomFontError(errorMessage(e, 'Αποτυχία μεταφόρτωσης.'));
     } finally {
       setCustomFontUploading(false);
     }
@@ -329,9 +330,8 @@ export default function MiniWebCreatePage() {
         })),
       });
       router.push('/admin');
-    } catch (err: any) {
-      const msg = err?.response?.data?.message;
-      setError(Array.isArray(msg) ? msg.join(', ') : (msg ?? 'Σφάλμα κατά την αποθήκευση.'));
+    } catch (err) {
+      setError(apiErrorMessage(err, 'Σφάλμα κατά την αποθήκευση.'));
     } finally {
       setLoading(false);
     }
@@ -819,7 +819,7 @@ export default function MiniWebCreatePage() {
               </div>
               <div>
                 <label className={lbl}>Κατάσταση</label>
-                <select className={inp} value={status} onChange={(e) => setStatus(e.target.value as any)}>
+                <select className={inp} value={status} onChange={(e) => setStatus(e.target.value as typeof status)}>
                   <option value="DRAFT">Προσχέδιο</option>
                   <option value="ACTIVE">Ενεργή</option>
                 </select>

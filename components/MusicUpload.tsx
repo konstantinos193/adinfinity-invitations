@@ -3,6 +3,7 @@
 import { useCallback, useRef, useState } from 'react';
 import { Music, X, Loader2, UploadCloud } from 'lucide-react';
 import { supabase, COVER_BUCKET } from '@/lib/supabase';
+import { errorMessage } from '@/lib/errors';
 
 interface Props {
   value: string;
@@ -35,8 +36,8 @@ export default function MusicUpload({ value, onChange }: Props) {
       if (upErr) throw upErr;
       const { data } = supabase.storage.from(COVER_BUCKET).getPublicUrl(path);
       onChange(data.publicUrl);
-    } catch (e: any) {
-      setError(e?.message ?? 'Αποτυχία μεταφόρτωσης.');
+    } catch (e) {
+      setError(errorMessage(e, 'Αποτυχία μεταφόρτωσης.'));
     } finally {
       setUploading(false);
     }

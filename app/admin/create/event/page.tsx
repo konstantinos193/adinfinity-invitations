@@ -6,12 +6,13 @@ import { useEffect, useRef, useState, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { adminApi } from '@/lib/api';
 import type { EventCategory, InvitationType, EventType, ContactRole } from '@/lib/types';
-import { Plus, Trash2, ArrowLeft, Check, Upload, Loader2, Globe, Film, Video, Heart, Cake, PartyPopper } from 'lucide-react';
+import { Plus, Trash2, ArrowLeft, Check, Loader2, Globe, Film, Video, Heart, Cake, PartyPopper } from 'lucide-react';
 import { format } from 'date-fns';
 import { el } from 'date-fns/locale';
 import { supabase, COVER_BUCKET } from '@/lib/supabase';
 import CoverImagesUpload from '@/components/CoverImagesUpload';
 import MusicUpload from '@/components/MusicUpload';
+import { apiErrorMessage, errorMessage } from '@/lib/errors';
 
 interface EventForm { type: EventType; name: string; date: string; address: string; mapsUrl: string; }
 interface ContactForm { role: ContactRole; name: string; phone: string; email: string; }
@@ -220,7 +221,7 @@ function EventCreatePageContent() {
       const ff = new FontFace('CustomWeddingFont', `url(${data.publicUrl})`);
       await ff.load(); document.fonts.add(ff);
       setCustomFontUrl(data.publicUrl); setFontFamily('CustomWeddingFont');
-    } catch (e: any) { setCustomFontError(e?.message ?? 'Αποτυχία μεταφόρτωσης.'); }
+    } catch (e) { setCustomFontError(errorMessage(e, 'Αποτυχία μεταφόρτωσης.')); }
     finally { setCustomFontUploading(false); }
   };
 
@@ -229,9 +230,7 @@ function EventCreatePageContent() {
     : PALETTES.find((p) => p.id === paletteId) ?? PALETTES[0];
   const customBgGradient = `linear-gradient(135deg, ${customBgFrom} 0%, ${mixColors(customBgFrom, customBgTo)} 50%, ${customBgTo} 100%)`;
   const bgStyle = bgStyleId === 'custom' ? { id: 'custom', label: 'Custom', gradient: customBgGradient, dot: customBgTo } : BG_STYLES.find((b) => b.id === bgStyleId) ?? BG_STYLES[0];
-  const rgb = hexToRgb(customColor);
 
-  const autoSlug = (name: string) => name.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '');
   const upEv = (i: number, k: keyof EventForm, v: string) => setEvents((p) => p.map((e, idx) => idx === i ? { ...e, [k]: v } : e));
   const upCo = (i: number, k: keyof ContactForm, v: string) => setContacts((p) => p.map((c, idx) => idx === i ? { ...c, [k]: v } : c));
   const upGi = (i: number, k: keyof GiftForm, v: string) => setGifts((p) => p.map((g, idx) => idx === i ? { ...g, [k]: v } : g));
@@ -301,9 +300,8 @@ function EventCreatePageContent() {
 
       await adminApi(token).post('/admin/invitations', payload);
       router.push('/admin');
-    } catch (err: any) {
-      const msg = err?.response?.data?.message;
-      setError(Array.isArray(msg) ? msg.join(', ') : (msg ?? 'Σφάλμα κατά την αποθήκευση.'));
+    } catch (err) {
+      setError(apiErrorMessage(err, 'Σφάλμα κατά την αποθήκευση.'));
     } finally { setLoading(false); }
   };
 

@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { adminApi } from '@/lib/api';
 import { Plus, Trash2, ArrowLeft } from 'lucide-react';
 import CoverImageUpload from '@/components/CoverImageUpload';
+import { apiErrorMessage } from '@/lib/errors';
 
 type EventType = 'CEREMONY' | 'RECEPTION';
 type ContactRole = 'BRIDE' | 'GROOM' | 'BEST_MAN' | 'MAID_OF_HONOR';
@@ -138,9 +139,8 @@ function AdminCreatePageInner() {
 
       await adminApi(token).post('/admin/invitations', payload);
       router.push('/admin');
-    } catch (err: any) {
-      const msg = err?.response?.data?.message;
-      setError(Array.isArray(msg) ? msg.join(', ') : (msg ?? 'Σφάλμα κατά την αποθήκευση.'));
+    } catch (err) {
+      setError(apiErrorMessage(err, 'Σφάλμα κατά την αποθήκευση.'));
     } finally {
       setLoading(false);
     }
@@ -233,7 +233,7 @@ function AdminCreatePageInner() {
             </div>
             <div>
               <label className={labelCls}>Κατάσταση</label>
-              <select className={inputCls} value={status} onChange={(e) => setStatus(e.target.value as any)}>
+              <select className={inputCls} value={status} onChange={(e) => setStatus(e.target.value as typeof status)}>
                 <option value="DRAFT">Προσχέδιο</option>
                 <option value="ACTIVE">Ενεργή</option>
               </select>

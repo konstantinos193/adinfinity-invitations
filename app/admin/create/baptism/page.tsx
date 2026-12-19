@@ -11,6 +11,7 @@ import { el } from 'date-fns/locale';
 import { supabase, COVER_BUCKET } from '@/lib/supabase';
 import CoverImagesUpload from '@/components/CoverImagesUpload';
 import MusicUpload from '@/components/MusicUpload';
+import { apiErrorMessage, errorMessage } from '@/lib/errors';
 
 type InvitationType = 'MINI_WEBSITE' | 'VIDEO_PROSKLITIRIO' | 'VIDEO';
 type EventType = 'CEREMONY' | 'RECEPTION';
@@ -187,7 +188,7 @@ export default function BaptismCreatePage() {
       const ff = new FontFace('CustomWeddingFont', `url(${data.publicUrl})`);
       await ff.load(); document.fonts.add(ff);
       setCustomFontUrl(data.publicUrl); setFontFamily('CustomWeddingFont');
-    } catch (e: any) { setCustomFontError(e?.message ?? 'Αποτυχία μεταφόρτωσης.'); }
+    } catch (e) { setCustomFontError(errorMessage(e, 'Αποτυχία μεταφόρτωσης.')); }
     finally { setCustomFontUploading(false); }
   };
 
@@ -236,9 +237,8 @@ export default function BaptismCreatePage() {
       }
       await adminApi(token).post('/admin/invitations', payload);
       router.push('/admin');
-    } catch (err: any) {
-      const msg = err?.response?.data?.message;
-      setError(Array.isArray(msg) ? msg.join(', ') : (msg ?? 'Σφάλμα κατά την αποθήκευση.'));
+    } catch (err) {
+      setError(apiErrorMessage(err, 'Σφάλμα κατά την αποθήκευση.'));
     } finally { setLoading(false); }
   };
 
@@ -524,7 +524,7 @@ export default function BaptismCreatePage() {
               </div>
               <div>
                 <label className={lbl}>Κατάσταση</label>
-                <select className={inp} value={status} onChange={(e) => setStatus(e.target.value as any)}>
+                <select className={inp} value={status} onChange={(e) => setStatus(e.target.value as typeof status)}>
                   <option value="DRAFT">Προσχέδιο</option>
                   <option value="ACTIVE">Ενεργή</option>
                 </select>

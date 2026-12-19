@@ -29,7 +29,7 @@ export const FEATURE_PAGES: PageKey[] = ['rsvp', 'xartes', 'dashboard', 'iban', 
 export const LEARN_PAGES: PageKey[] = ['psifiakes', 'ilektroniko', 'posLeitourgei', 'empeiria', 'times', 'faq'];
 
 /** Guides under /blog. */
-export const BLOG_PAGES: PageKey[] = ['blogKeimeno', 'blogIstoria', 'blogPote', 'blogApostoli'];
+export const BLOG_PAGES: PageKey[] = ['blogKeimeno', 'blogIstoria', 'blogPote', 'blogApostoli', 'blogVaptisiKeimeno', 'blogListaKalesmenon'];
 
 /** Non-wedding event cluster (baptism etc.) — real product scope, kept out
  *  of the header so the primary nav stays wedding-focused. */

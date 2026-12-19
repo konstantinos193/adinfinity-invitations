@@ -12,7 +12,7 @@ export const SHOTS = {
   hero: {
     src: '/images/psifiako-prosklitirio-gamou-kiniti-hero.png',
     alt: 'Πρώτη οθόνη ψηφιακού προσκλητηρίου γάμου σε κινητό: ονόματα ζευγαριού, ημερομηνία και αντίστροφη μέτρηση',
-    caption: 'Ονόματα, ημερομηνία και countdown στην πρώτη οθόνη — τα κουμπιά RSVP και IBAN ακολουθούν τον καλεσμένο.',
+    caption: 'Ονόματα, ημερομηνία και countdown στην πρώτη οθόνη. Τα κουμπιά RSVP και IBAN ακολουθούν τον καλεσμένο.',
   },
   rsvp: {
     src: '/images/prosklitirio-gamou-forma-rsvp-kinito.png',
@@ -27,12 +27,12 @@ export const SHOTS = {
   iban: {
     src: '/images/prosklitirio-gamou-iban-lista-doron.png',
     alt: 'Ενότητα λίστας γάμου ψηφιακού προσκλητηρίου με IBAN και κουμπί αντιγραφής',
-    caption: 'Ο IBAN αντιγράφεται με ένα tap — χωρίς λάθη στην πληκτρολόγηση.',
+    caption: 'Ο IBAN αντιγράφεται με ένα tap, χωρίς λάθη στην πληκτρολόγηση.',
   },
   story: {
     src: '/images/prosklitirio-gamou-istoria-zevgariou.png',
     alt: 'Ενότητα «Πώς γνωριστήκαμε» με την ιστορία του ζευγαριού σε ψηφιακό προσκλητήριο',
-    caption: 'Η ιστορία του ζευγαριού — το κείμενο που κάνει τη σελίδα δική σας.',
+    caption: 'Η ιστορία του ζευγαριού: το κείμενο που κάνει τη σελίδα δική σας.',
   },
 } as const;
 

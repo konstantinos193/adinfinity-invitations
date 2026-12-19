@@ -97,7 +97,7 @@ export const PAGES = {
     ogSub: 'Mini site με RSVP online, countdown, χάρτες & video',
     priority: 1,
     changeFrequency: 'weekly',
-    lastModified: '2026-09-11',
+    lastModified: '2026-12-19',
   },
   psifiakes: {
     path: '/psifiakes-proskliseis-gamou',
@@ -872,7 +872,7 @@ export const PAGES = {
     // in a crawler's queue. Google ignores priority anyway; this is for Bing.
     priority: 0.5,
     changeFrequency: 'yearly',
-    lastModified: '2026-09-11',
+    lastModified: '2026-12-19',
   },
   karaiskakia: {
     path: '/karaiskakia-2026',

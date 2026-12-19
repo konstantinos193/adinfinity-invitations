@@ -67,7 +67,7 @@ export default function RequestForm() {
   }
 
   const field =
-    'w-full rounded-xl border border-[#01FFFF]/20 bg-[#071218]/70 px-4 py-3 text-white placeholder:text-white/30 focus:border-[#01FFFF]/60 focus:outline-none transition-colors';
+    'w-full rounded-lg border border-[#01FFFF]/20 bg-[#071218]/70 px-4 py-3 text-white placeholder:text-white/30 focus:border-[#01FFFF]/60 focus:outline-none transition-colors';
   const label = 'block text-sm font-semibold text-white/80 mb-2';
 
   return (
@@ -133,7 +133,7 @@ export default function RequestForm() {
           name="eventDate"
           type="text"
           maxLength={40}
-          placeholder="π.χ. 15/06/2027 — ή απλώς «Ιούνιος 2027»"
+          placeholder="π.χ. 15/06/2027 ή απλώς «Ιούνιος 2027»"
           className={field}
         />
         <p className="mt-2 text-xs text-white/40">
@@ -147,7 +147,7 @@ export default function RequestForm() {
           {TYPES.map((t) => (
             <label
               key={t.value}
-              className={`cursor-pointer rounded-xl border p-4 transition-colors ${
+              className={`cursor-pointer rounded-lg border p-4 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[#01FFFF] transition-colors ${
                 type === t.value
                   ? 'border-[#01FFFF]/60 bg-[#01FFFF]/5'
                   : 'border-[#01FFFF]/15 bg-[#071218]/60 hover:border-[#01FFFF]/35'
@@ -182,18 +182,18 @@ export default function RequestForm() {
         />
       </div>
 
-      {error && (
+      {error ? (
         <p role="alert" className="text-sm text-red-300">
           {error}
         </p>
-      )}
+      ) : null}
 
       <button
         type="submit"
         disabled={status === 'sending'}
-        className="w-full rounded-full bg-[#01FFFF] px-8 py-4 text-lg font-bold text-[#07141C] transition-colors hover:bg-[#01FFFF]/90 disabled:opacity-50 disabled:cursor-not-allowed"
+        className="w-full rounded-lg bg-[#01FFFF] px-8 py-4 text-lg font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#01FFFF] text-[#07141C] transition-colors hover:bg-[#01FFFF]/90 disabled:opacity-50 disabled:cursor-not-allowed"
       >
-        {status === 'sending' ? 'Αποστολή…' : 'Στείλτε την αίτηση →'}
+        {status === 'sending' ? 'Αποστολή…' : 'Στείλτε την αίτηση'}
       </button>
 
       <p className="text-center text-xs text-white/40">

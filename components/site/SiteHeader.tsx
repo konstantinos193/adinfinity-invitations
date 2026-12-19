@@ -1,6 +1,6 @@
-import Image from 'next/image';
 import Link from 'next/link';
 import { Menu } from 'lucide-react';
+import Logo from '@/components/Logo';
 import { HEADER_LINKS } from '@/lib/nav';
 import { PAGES } from '@/lib/seo';
 
@@ -16,15 +16,8 @@ export default function SiteHeader() {
   return (
     <header className="relative z-30 border-b border-[#01FFFF]/10 bg-[#07141C]/90 backdrop-blur-md">
       <div className="container mx-auto px-4 py-3 flex items-center justify-between gap-3">
-        <Link href="/" aria-label="adinfinity — Αρχική" className="shrink-0">
-          <Image
-            src="/logo.png"
-            alt="adinfinity"
-            width={120}
-            height={40}
-            className="object-contain h-7 sm:h-8 w-auto"
-            priority
-          />
+        <Link href="/" aria-label="adinfinity, αρχική σελίδα" className="shrink-0 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#01FFFF]">
+          <Logo className="block h-7 w-auto sm:h-8" />
         </Link>
 
         <nav
@@ -36,7 +29,7 @@ export default function SiteHeader() {
               key={key}
               href={PAGES[key].path}
               title={PAGES[key].navLabel}
-              className="hover:text-[#01FFFF] transition-colors whitespace-nowrap"
+              className="rounded-sm hover:text-[#01FFFF] transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#01FFFF]"
             >
               {label}
             </Link>
@@ -46,7 +39,7 @@ export default function SiteHeader() {
         <div className="flex items-center gap-2 sm:gap-3 shrink-0">
           <Link
             href={PAGES.request.path}
-            className="bg-[#01FFFF] hover:bg-[#01FFFF]/90 text-[#07141C] text-sm font-bold px-4 sm:px-6 py-2.5 rounded-full transition-colors whitespace-nowrap"
+            className="bg-[#01FFFF] hover:bg-[#01FFFF]/90 text-[#07141C] text-sm font-semibold px-4 sm:px-5 py-2.5 rounded-lg transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#01FFFF]"
           >
             <span className="sm:hidden">Προσφορά</span>
             <span className="hidden sm:inline">{PAGES.request.navLabel}</span>
@@ -54,7 +47,7 @@ export default function SiteHeader() {
 
           <details className="relative md:hidden">
             <summary
-              className="list-none cursor-pointer select-none flex items-center justify-center h-10 w-10 rounded-full border border-[#01FFFF]/25 text-white/80 hover:border-[#01FFFF]/60 [&::-webkit-details-marker]:hidden"
+              className="list-none cursor-pointer select-none flex items-center justify-center h-10 w-10 rounded-lg border border-[#01FFFF]/25 text-white/80 hover:border-[#01FFFF]/60 [&::-webkit-details-marker]:hidden"
               aria-label="Μενού"
             >
               <Menu size={18} aria-hidden="true" />

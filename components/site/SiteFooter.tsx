@@ -1,12 +1,12 @@
-import Image from 'next/image';
 import Link from 'next/link';
+import Logo from '@/components/Logo';
 import { COMPANY_PAGES, FOOTER_COLUMNS } from '@/lib/nav';
 import { BRAND_URL, CONTACT_EMAIL, PAGES, type PageKey } from '@/lib/seo';
 
 function FooterColumn({ heading, keys }: { heading: string; keys: PageKey[] }) {
   return (
     <div>
-      <h2 className="text-xs font-semibold uppercase tracking-widest text-[#01FFFF]/80 mb-3">
+      <h2 className="text-sm font-semibold text-white mb-4">
         {heading}
       </h2>
       <ul className="space-y-2">
@@ -43,13 +43,7 @@ export default function SiteFooter() {
       <div className="container mx-auto px-4 py-14">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1fr_1fr_1fr]">
           <div className="md:col-span-2 lg:col-span-1">
-            <Image
-              src="/logo.png"
-              alt="adinfinity"
-              width={110}
-              height={36}
-              className="object-contain h-8 w-auto opacity-80 mb-4"
-            />
+            <Logo tagline className="mb-5 block h-auto w-[180px]" />
             <p className="text-sm text-white/55 leading-relaxed max-w-xs">
               Ψηφιακά προσκλητήρια γάμου, βάπτισης και εκδηλώσεων με RSVP
               online. Ένα link για όλους τους καλεσμένους.
